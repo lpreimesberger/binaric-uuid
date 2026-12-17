@@ -1,0 +1,12 @@
+; SPDX-FileCopyrightText: Copyright (c) 2026 lpreimesberger
+; SPDX-License-Identifier: MIT
+
+(program [] ((%v i64)) -> (i64)
+  (%k10 (const i64 10))
+  (%k48 (const i64 48))
+  (%k87 (const i64 87))
+  (%lt (prim lt %v %k10))
+  (%a0 (prim add %k48 %v))
+  (%a1 (prim add %k87 %v))
+  (%c (select %lt %a0 %a1))
+  (results %c))

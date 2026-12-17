@@ -1,0 +1,18 @@
+; SPDX-FileCopyrightText: Copyright (c) 2026 lpreimesberger
+; SPDX-License-Identifier: MIT
+
+; Known canonical UUID vector: bytes 00112233-4455-6677-8899-aabbccddeeff.
+(program [] () -> (bool)
+  (%u (const bytes #x"00112233445566778899aabbccddeeff"))
+  (%s (call @uuid_format [] (bytes) -> (str) %u))
+  (%expected (const str "00112233-4455-6677-8899-aabbccddeeff"))
+  (%eq (prim str_eq %s %expected))
+  (%ver (call @uuid_version [] (bytes) -> (i64) %u))
+  (%k6 (const i64 6))
+  (%verok (prim eq %ver %k6))
+  (%var (call @uuid_variant [] (bytes) -> (i64) %u))
+  (%k2 (const i64 2))
+  (%varok (prim eq %var %k2))
+  (%a1 (prim and %eq %verok))
+  (%a2 (prim and %a1 %varok))
+  (results %a2))

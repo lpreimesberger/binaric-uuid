@@ -1,0 +1,9 @@
+; SPDX-FileCopyrightText: Copyright (c) 2026 lpreimesberger
+; SPDX-License-Identifier: MIT
+
+; Generates a UUID v4 and prints its canonical form to stdout.
+(program [crypto io] ((%rng (cap public_rng)) (%out (cap stdout))) -> ((cap public_rng) (cap stdout))
+  ((%rng1 %u) (call @uuid_v4 [crypto] ((cap public_rng)) -> ((cap public_rng) bytes) %rng))
+  (%s (call @uuid_format [] (bytes) -> (str) %u))
+  (%out1 (bedrock stdout_write %out %s))
+  (results %rng1 %out1))

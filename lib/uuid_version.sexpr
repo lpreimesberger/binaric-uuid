@@ -1,0 +1,9 @@
+; SPDX-FileCopyrightText: Copyright (c) 2026 lpreimesberger
+; SPDX-License-Identifier: MIT
+
+(program [] ((%u bytes)) -> (i64)
+  (%k6 (const i64 6))
+  (%k4 (const i64 4))
+  ((%r %b6) (prim bytes_at %u %k6))
+  (%v (prim shr_u %b6 %k4))
+  (results %v))

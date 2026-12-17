@@ -1,0 +1,9 @@
+; SPDX-FileCopyrightText: Copyright (c) 2026 lpreimesberger
+; SPDX-License-Identifier: MIT
+
+(program [] ((%u bytes)) -> (bool)
+  (%s (call @uuid_format [] (bytes) -> (str) %u))
+  ((%ok %v) (call @uuid_parse [] (str) -> (bool bytes) %s))
+  (%eq (prim bytes_eq %u %v))
+  (%r (prim and %ok %eq))
+  (results %r))

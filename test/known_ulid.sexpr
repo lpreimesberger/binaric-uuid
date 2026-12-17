@@ -1,0 +1,17 @@
+; SPDX-FileCopyrightText: Copyright (c) 2026 lpreimesberger
+; SPDX-License-Identifier: MIT
+
+; Known ULID vector: "01ARZ3NDEKTSV4RRFFQ69G5FAV" decodes to
+; bytes 01563e3ab5d3d6764c61efb99302bd5b with 48-bit ms timestamp 1469922850259.
+(program [] () -> (bool)
+  (%s (const str "01ARZ3NDEKTSV4RRFFQ69G5FAV"))
+  ((%ok %u) (call @crockford_decode [] (str) -> (bool bytes) %s))
+  (%expected (const bytes #x"01563e3ab5d3d6764c61efb99302bd5b"))
+  (%eq (prim bytes_eq %u %expected))
+  ((%ts_ok %ts) (call @ulid_timestamp [] (str) -> (bool i64) %s))
+  (%kts (const i64 1469922850259))
+  (%tseq (prim eq %ts %kts))
+  (%a1 (prim and %ok %eq))
+  (%a2 (prim and %a1 %ts_ok))
+  (%a3 (prim and %a2 %tseq))
+  (results %a3))

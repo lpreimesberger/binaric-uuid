@@ -1,0 +1,21 @@
+; SPDX-FileCopyrightText: Copyright (c) 2026 lpreimesberger
+; SPDX-License-Identifier: MIT
+
+(program [] ((%u bytes)) -> (str)
+  (%k0 (const i64 0))
+  (%k5 (const i64 5))
+  (%k6 (const i64 6))
+  (%k10 (const i64 10))
+  ((%ok6 %hi6) (prim bytes_slice %u %k0 %k6))
+  ((%ok10 %r10) (prim bytes_slice %u %k6 %k10))
+  ((%ok5a %r5a) (prim bytes_slice %r10 %k0 %k5))
+  ((%ok5b %r5b) (prim bytes_slice %r10 %k5 %k5))
+  (%hi (call @u48_from_be6 [] (bytes) -> (i64) %hi6))
+  (%m40 (call @u40_from_be5 [] (bytes) -> (i64) %r5a))
+  (%lo40 (call @u40_from_be5 [] (bytes) -> (i64) %r5b))
+  (%s1 (call @crockford_encode_u48 [] (i64) -> (str) %hi))
+  (%s2 (call @crockford_encode_u40 [] (i64) -> (str) %m40))
+  (%s3 (call @crockford_encode_u40 [] (i64) -> (str) %lo40))
+  (%s12 (prim str_concat %s1 %s2))
+  (%s (prim str_concat %s12 %s3))
+  (results %s))

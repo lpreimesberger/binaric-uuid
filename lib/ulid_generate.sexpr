@@ -1,0 +1,13 @@
+; SPDX-FileCopyrightText: Copyright (c) 2026 lpreimesberger
+; SPDX-License-Identifier: MIT
+
+(program [crypto clock] ((%rng (cap public_rng)) (%clk (cap clock))) -> ((cap public_rng) (cap clock) str)
+  ((%clk1 %ms) (bedrock clock_now_ms %clk))
+  (%mask48 (const i64 281474976710655))
+  (%ts (prim bitand %ms %mask48))
+  (%n10 (const i64 10))
+  ((%rng1 %ok %rand %err) (bedrock random_bytes %rng %n10))
+  (%ts6 (call @u48_to_be6 [] (i64) -> (bytes) %ts))
+  (%u16 (prim bytes_concat %ts6 %rand))
+  (%s (call @crockford_encode [] (bytes) -> (str) %u16))
+  (results %rng1 %clk1 %s))

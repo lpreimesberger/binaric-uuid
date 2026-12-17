@@ -1,0 +1,8 @@
+; SPDX-FileCopyrightText: Copyright (c) 2026 lpreimesberger
+; SPDX-License-Identifier: MIT
+
+; Generates a ULID and prints its 26-character Crockford Base32 form to stdout.
+(program [crypto clock io] ((%rng (cap public_rng)) (%clk (cap clock)) (%out (cap stdout))) -> ((cap public_rng) (cap clock) (cap stdout))
+  ((%rng1 %clk1 %s) (call @ulid_generate [crypto clock] ((cap public_rng) (cap clock)) -> ((cap public_rng) (cap clock) str) %rng %clk))
+  (%out1 (bedrock stdout_write %out %s))
+  (results %rng1 %clk1 %out1))

@@ -1,0 +1,6 @@
+; SPDX-FileCopyrightText: Copyright (c) 2026 lpreimesberger
+; SPDX-License-Identifier: MIT
+
+(program [] ((%s str)) -> (bool bytes)
+  ((%ok %u) (call @crockford_decode [] (str) -> (bool bytes) %s))
+  (results %ok %u))

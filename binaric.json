@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "name": "binaric-uuid",
+  "license": "MIT",
+  "copyright": [
+    "Copyright (c) 2026 lpreimesberger"
+  ],
+  "store": ".binaric",
+  "roots": {
+    "uuid_v4": "uuid_v4",
+    "uuid_v7": "uuid_v7",
+    "uuid_format": "uuid_format",
+    "uuid_parse": "uuid_parse",
+    "uuid_version": "uuid_version",
+    "uuid_variant": "uuid_variant",
+    "ulid_generate": "ulid_generate",
+    "ulid_parse": "ulid_parse",
+    "ulid_timestamp": "ulid_timestamp",
+    "crockford_encode": "crockford_encode",
+    "crockford_decode": "crockford_decode",
+    "roundtrip_uuid": "roundtrip_uuid",
+    "roundtrip_crockford": "roundtrip_crockford",
+    "known_ulid": "known_ulid",
+    "known_uuid": "known_uuid"
+  },
+  "targets": {
+    "lib": {
+      "kind": "bundle",
+      "roots": [
+        "uuid_v4",
+        "uuid_v7",
+        "uuid_format",
+        "uuid_parse",
+        "uuid_version",
+        "uuid_variant",
+        "ulid_generate",
+        "ulid_parse",
+        "ulid_timestamp",
+        "crockford_encode",
+        "crockford_decode"
+      ],
+      "out": "dist/binaric-uuid.bnr"
+    }
+  },
+  "tests": [
+    { "name": "uuid_format_canonical", "root": "uuid_format", "args": ["0x00112233445566778899aabbccddeeff"], "expect_str": "00112233-4455-6677-8899-aabbccddeeff" },
+    { "name": "uuid_parse_valid", "root": "uuid_parse", "args": ["00112233-4455-6677-8899-aabbccddeeff"], "expect_bool": true },
+    { "name": "uuid_version_extract", "root": "uuid_version", "args": ["0x00112233445566778899aabbccddeeff"], "expect_i64": 6 },
+    { "name": "uuid_variant_extract", "root": "uuid_variant", "args": ["0x00112233445566778899aabbccddeeff"], "expect_i64": 2 },
+    { "name": "crockford_encode_known", "root": "crockford_encode", "args": ["0x01563e3ab5d3d6764c61efb99302bd5b"], "expect_str": "01ARZ3NDEKTSV4RRFFQ69G5FAV" },
+    { "name": "crockford_decode_known", "root": "crockford_decode", "args": ["01ARZ3NDEKTSV4RRFFQ69G5FAV"], "expect_bool": true },
+    { "name": "ulid_parse_valid", "root": "ulid_parse", "args": ["01ARZ3NDEKTSV4RRFFQ69G5FAV"], "expect_bool": true },
+    { "name": "ulid_timestamp_valid", "root": "ulid_timestamp", "args": ["01ARZ3NDEKTSV4RRFFQ69G5FAV"], "expect_bool": true },
+    { "name": "roundtrip_uuid", "root": "roundtrip_uuid", "args": ["0x00112233445566778899aabbccddeeff"], "expect_bool": true },
+    { "name": "roundtrip_crockford", "root": "roundtrip_crockford", "args": ["0x01563e3ab5d3d6764c61efb99302bd5b"], "expect_bool": true },
+    { "name": "known_ulid", "root": "known_ulid", "args": [], "expect_bool": true },
+    { "name": "known_uuid", "root": "known_uuid", "args": [], "expect_bool": true }
+  ]
+}
